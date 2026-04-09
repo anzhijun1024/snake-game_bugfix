@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐍 贪吃蛇游戏</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- 开始界面 -->
+        <div id="startScreen" class="screen active">
+            <div class="content">
+                <h1 class="game-title">
+                    <span class="snake-icon">🐍</span>
+                    贪吃蛇
+                </h1>
+                <p class="subtitle">经典街机游戏</p>
+
+                <div class="high-score-display">
+                    <span class="label">最高分</span>
+                    <span id="startHighScore" class="score">0</span>
+                </div>
+
+                <div class="difficulty-selector">
+                    <h3>选择难度</h3>
+                    <div class="difficulty-buttons">
+                        <button class="difficulty-btn easy" data-difficulty="easy">
+                            <span class="difficulty-icon">🌱</span>
+                            <span class="difficulty-name">简单</span>
+                        </button>
+                        <button class="difficulty-btn medium" data-difficulty="medium">
+                            <span class="difficulty-icon">⚡</span>
+                            <span class="difficulty-name">中等</span>
+                        </button>
+                        <button class="difficulty-btn hard" data-difficulty="hard">
+                            <span class="difficulty-icon">🔥</span>
+                            <span class="difficulty-name">困难</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="controls-info">
+                    <h3>操作说明</h3>
+                    <div class="control-items">
+                        <div class="control-item">
+                            <span class="key">↑↓←→</span>
+                            <span>方向键移动</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">WASD</span>
+                            <span>方向键移动</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">空格</span>
+                            <span>暂停/继续</span>
+                        </div>
+                        <div class="control-item mobile-only">
+                            <span class="key">滑动</span>
+                            <span>触摸控制</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 游戏界面 -->
+        <div id="gameScreen" class="screen">
+            <div class="game-header">
+                <div class="score-board">
+                    <div class="score-item">
+                        <span class="label">分数</span>
+                        <span id="currentScore" class="score">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="label">最高分</span>
+                        <span id="gameHighScore" class="score">0</span>
+                    </div>
+                </div>
+
+                <div class="game-controls">
+                    <button id="pauseBtn" class="control-btn" title="暂停/继续">
+                        <span class="icon">⏸️</span>
+                    </button>
+                    <button id="menuBtn" class="control-btn" title="返回菜单">
+                        <span class="icon">🏠</span>
+                    </button>
+                </div>
+
+                <div class="difficulty-display">
+                    <span id="currentDifficulty" class="difficulty-badge">简单</span>
+                </div>
+            </div>
+
+            <div class="canvas-container">
+                <canvas id="gameCanvas"></canvas>
+            </div>
+
+            <div class="mobile-controls">
+                <button class="mobile-control-btn up" data-direction="up">
+                    <span>↑</span>
+                </button>
+                <button class="mobile-control-btn left" data-direction="left">
+                    <span>←</span>
+                </button>
+                <button class="mobile-control-btn right" data-direction="right">
+                    <span>→</span>
+                </button>
+                <button class="mobile-control-btn down" data-direction="down">
+                    <span>↓</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 暂停界面 -->
+        <div id="pauseScreen" class="screen">
+            <div class="content">
+                <h2>游戏暂停</h2>
+                <p>按空格键或点击按钮继续</p>
+                <div class="pause-buttons">
+                    <button id="resumeBtn" class="primary-btn">
+                        <span class="icon">▶️</span>
+                        继续游戏
+                    </button>
+                    <button id="restartFromPauseBtn" class="secondary-btn">
+                        <span class="icon">🔄</span>
+                        重新开始
+                    </button>
+                    <button id="menuFromPauseBtn" class="secondary-btn">
+                        <span class="icon">🏠</span>
+                        返回菜单
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 结束界面 -->
+        <div id="gameOverScreen" class="screen">
+            <div class="content">
+                <h2 class="game-over-title">游戏结束</h2>
+                <div class="final-scores">
+                    <div class="score-item">
+                        <span class="label">本次得分</span>
+                        <span id="finalScore" class="score">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="label">最高得分</span>
+                        <span id="finalHighScore" class="score">0</span>
+                    </div>
+                </div>
+
+                <div id="newRecord" class="new-record hidden">
+                    <span class="trophy">🏆</span>
+                    <span>新纪录！</span>
+                </div>
+
+                <div class="game-over-buttons">
+                    <button id="playAgainBtn" class="primary-btn">
+                        <span class="icon">🔄</span>
+                        再来一局
+                    </button>
+                    <button id="backToMenuBtn" class="secondary-btn">
+                        <span class="icon">🏠</span>
+                        返回菜单
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript 文件 -->
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/snake.js"></script>
+    <script src="js/food.js"></script>
+    <script src="js/collision.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
