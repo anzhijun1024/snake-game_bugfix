@@ -86,9 +86,7 @@ class Snake {
 
     // 检查是否包含某个位置
     contains(position) {
-        return this.body.some(segment =>
-            segment.x === position.x && segment.y === position.y
-        );
+        return this.body.some(segment => segment.x === position.x && segment.y === position.y);
     }
 
     // 重置蛇

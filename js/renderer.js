@@ -36,7 +36,9 @@ class Renderer {
         // 重新计算网格尺寸
         this.cellSize = adjustedSize / this.gridWidth;
 
-        Utils.debug.log(`Canvas尺寸: ${adjustedSize}x${adjustedSize}, 单元格大小: ${this.cellSize}`);
+        Utils.debug.log(
+            `Canvas尺寸: ${adjustedSize}x${adjustedSize}, 单元格大小: ${this.cellSize}`
+        );
     }
 
     // 清空画布
@@ -108,22 +110,26 @@ class Renderer {
 
         let eye1X, eye1Y, eye2X, eye2Y;
 
-        if (direction.x === 1) { // 向右
+        if (direction.x === 1) {
+            // 向右
             eye1X = x + this.cellSize - eyeOffset;
             eye1Y = y + eyeOffset;
             eye2X = x + this.cellSize - eyeOffset;
             eye2Y = y + this.cellSize - eyeOffset;
-        } else if (direction.x === -1) { // 向左
+        } else if (direction.x === -1) {
+            // 向左
             eye1X = x + eyeOffset;
             eye1Y = y + eyeOffset;
             eye2X = x + eyeOffset;
             eye2Y = y + this.cellSize - eyeOffset;
-        } else if (direction.y === -1) { // 向上
+        } else if (direction.y === -1) {
+            // 向上
             eye1X = x + eyeOffset;
             eye1Y = y + eyeOffset;
             eye2X = x + this.cellSize - eyeOffset;
             eye2Y = y + eyeOffset;
-        } else { // 向下
+        } else {
+            // 向下
             eye1X = x + eyeOffset;
             eye1Y = y + this.cellSize - eyeOffset;
             eye2X = x + this.cellSize - eyeOffset;
@@ -147,7 +153,8 @@ class Renderer {
         const radius = this.cellSize / 2 - 2;
 
         // 添加闪烁效果
-        const alpha = 0.7 + 0.3 * Math.sin(food.animationPhase / CONFIG.animations.foodBlink * Math.PI * 2);
+        const alpha =
+            0.7 + 0.3 * Math.sin((food.animationPhase / CONFIG.animations.foodBlink) * Math.PI * 2);
 
         this.ctx.save();
         this.ctx.globalAlpha = alpha;

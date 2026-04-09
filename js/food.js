@@ -1,10 +1,10 @@
 // ===== 食物类 =====
 
 class Food {
-    constructor(gridWidth, gridHeight) {
+    constructor(gridWidth, gridHeight, snakeBody = []) {
         this.gridWidth = gridWidth;
         this.gridHeight = gridHeight;
-        this.position = this.generatePosition();
+        this.position = this.generatePosition(snakeBody);
         this.animationPhase = 0;
     }
 
@@ -39,9 +39,7 @@ class Food {
 
     // 检查位置是否被占用
     isPositionOccupied(position, snakeBody = []) {
-        return snakeBody.some(segment =>
-            segment.x === position.x && segment.y === position.y
-        );
+        return snakeBody.some(segment => segment.x === position.x && segment.y === position.y);
     }
 
     // 重新定位食物
@@ -73,8 +71,8 @@ class Food {
     }
 
     // 重置食物
-    reset() {
-        this.position = this.generatePosition();
+    reset(snakeBody = []) {
+        this.position = this.generatePosition(snakeBody);
         this.animationPhase = 0;
     }
 }

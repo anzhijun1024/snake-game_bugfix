@@ -57,7 +57,7 @@ class Game {
         const startY = Math.floor(CONFIG.gridSize / 2);
 
         this.snake = new Snake(CONFIG.gridSize, startX, startY);
-        this.food = new Food(CONFIG.gridSize, CONFIG.gridSize);
+        this.food = new Food(CONFIG.gridSize, CONFIG.gridSize, this.snake.body);
 
         // 重置分数
         this.score = 0;
@@ -105,7 +105,7 @@ class Game {
         this.renderer.render(this);
 
         // 继续循环
-        this.animationFrameId = requestAnimationFrame((time) => {
+        this.animationFrameId = requestAnimationFrame(time => {
             this.gameLoop(time);
         });
     }
@@ -126,20 +126,19 @@ class Game {
             CONFIG.gridSize
         );
 
-        // 处理碰撞
-        if (collisions.any()) {
-            this.handleCollision(collisions);
-            return;
-        }
-
-        // 检查是否吃到食物
+        // 先检查食物碰撞（食物优先处理）
         if (collisions.food) {
             this.handleFoodCollision();
+        }
+
+        // 处理致命碰撞（墙壁或自身碰撞）
+        if (collisions.any()) {
+            this.handleCollision(collisions);
         }
     }
 
     // 处理碰撞
-    handleCollision(collisions) {
+    handleCollision() {
         // 创建碰撞效果
         const headX = this.snake.head.x * this.renderer.cellSize + this.renderer.cellSize / 2;
         const headY = this.snake.head.y * this.renderer.cellSize + this.renderer.cellSize / 2;
@@ -160,8 +159,10 @@ class Game {
         this.ui.updateScore(this.score);
 
         // 创建粒子效果
-        const foodX = this.food.getPosition().x * this.renderer.cellSize + this.renderer.cellSize / 2;
-        const foodY = this.food.getPosition().y * this.renderer.cellSize + this.renderer.cellSize / 2;
+        const foodX =
+            this.food.getPosition().x * this.renderer.cellSize + this.renderer.cellSize / 2;
+        const foodY =
+            this.food.getPosition().y * this.renderer.cellSize + this.renderer.cellSize / 2;
         this.renderer.addExplosion(foodX, foodY, CONFIG.colors.food, 15);
 
         // 重新定位食物

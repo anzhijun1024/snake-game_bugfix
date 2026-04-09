@@ -2,8 +2,8 @@
 
 const CONFIG = {
     // 游戏网格设置
-    gridSize: 20,           // 网格大小（格子数）
-    cellSize: 25,          // 每个格子的像素大小
+    gridSize: 20, // 网格大小（格子数）
+    cellSize: 25, // 每个格子的像素大小
 
     // 游戏速度设置（毫秒/帧）
     speed: {
@@ -75,24 +75,24 @@ const CONFIG = {
     // 按键映射
     keyMap: {
         // 方向键
-        'ArrowUp': 'UP',
-        'ArrowDown': 'DOWN',
-        'ArrowLeft': 'LEFT',
-        'ArrowRight': 'RIGHT',
+        ArrowUp: 'UP',
+        ArrowDown: 'DOWN',
+        ArrowLeft: 'LEFT',
+        ArrowRight: 'RIGHT',
         // WASD
-        'w': 'UP',
-        's': 'DOWN',
-        'a': 'LEFT',
-        'd': 'RIGHT',
-        'W': 'UP',
-        'S': 'DOWN',
-        'A': 'LEFT',
-        'D': 'RIGHT',
+        w: 'UP',
+        s: 'DOWN',
+        a: 'LEFT',
+        d: 'RIGHT',
+        W: 'UP',
+        S: 'DOWN',
+        A: 'LEFT',
+        D: 'RIGHT',
         // 功能键
         ' ': 'PAUSE',
-        'Escape': 'MENU',
-        'p': 'PAUSE',
-        'P': 'PAUSE'
+        Escape: 'MENU',
+        p: 'PAUSE',
+        P: 'PAUSE'
     },
 
     // 触摸滑动阈值
@@ -100,8 +100,8 @@ const CONFIG = {
 
     // 动画配置
     animations: {
-        foodBlink: 500,      // 食物闪烁间隔（毫秒）
-        scoreUpdate: 300,    // 分数更新动画时长
+        foodBlink: 500, // 食物闪烁间隔（毫秒）
+        scoreUpdate: 300, // 分数更新动画时长
         screenTransition: 300 // 屏幕切换动画时长
     }
 };

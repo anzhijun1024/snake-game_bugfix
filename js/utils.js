@@ -82,16 +82,12 @@ const Utils = {
     array: {
         // 检查数组是否包含某个对象
         includes(arr, obj) {
-            return arr.some(item =>
-                item.x === obj.x && item.y === obj.y
-            );
+            return arr.some(item => item.x === obj.x && item.y === obj.y);
         },
 
         // 移除数组中的某个对象
         remove(arr, obj) {
-            return arr.filter(item =>
-                !(item.x === obj.x && item.y === obj.y)
-            );
+            return arr.filter(item => !(item.x === obj.x && item.y === obj.y));
         },
 
         // 获取数组最后一个元素
@@ -230,7 +226,22 @@ const Utils = {
 
         // 验证方向
         isValidDirection(newDir, currentDir) {
-            // 不能反向移动
+            // 检查是否为零向量（无效输入）
+            if (newDir.x === 0 && newDir.y === 0) {
+                return false;
+            }
+
+            // 检查是否为斜向移动（两个方向分量都不为零）
+            if (newDir.x !== 0 && newDir.y !== 0) {
+                return false;
+            }
+
+            // 不能重复按同一方向键
+            if (newDir.x === currentDir.x && newDir.y === currentDir.y) {
+                return false;
+            }
+
+            // 不能反向移动（180度掉头）
             return !(newDir.x === -currentDir.x && newDir.y === -currentDir.y);
         }
     },

@@ -3,12 +3,7 @@
 const Collision = {
     // 检查墙壁碰撞
     checkWallCollision(head, gridWidth, gridHeight) {
-        return (
-            head.x < 0 ||
-            head.x >= gridWidth ||
-            head.y < 0 ||
-            head.y >= gridHeight
-        );
+        return head.x < 0 || head.x >= gridWidth || head.y < 0 || head.y >= gridHeight;
     },
 
     // 检查自身碰撞
@@ -24,12 +19,15 @@ const Collision = {
     // 综合碰撞检测
     checkCollisions(snake, food, gridWidth, gridHeight) {
         const head = snake.head;
+        const wall = this.checkWallCollision(head, gridWidth, gridHeight);
+        const self = this.checkSelfCollision(snake);
+        const foodCollision = this.checkFoodCollision(head, food);
 
         return {
-            wall: this.checkWallCollision(head, gridWidth, gridHeight),
-            self: this.checkSelfCollision(snake),
-            food: this.checkFoodCollision(head, food),
-            any: function() {
+            wall,
+            self,
+            food: foodCollision,
+            any: function () {
                 return this.wall || this.self;
             }
         };

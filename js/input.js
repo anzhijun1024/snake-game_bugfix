@@ -9,6 +9,16 @@ class InputHandler {
         this.touchEndX = 0;
         this.touchEndY = 0;
         this.isInitialized = false;
+
+        // 保存事件监听器引用（用于清理）
+        this.boundHandlers = {
+            keydown: null,
+            keyup: null,
+            touchstart: null,
+            touchmove: null,
+            touchend: null,
+            buttonClick: []
+        };
     }
 
     // 初始化输入监听
@@ -25,30 +35,34 @@ class InputHandler {
 
     // 设置键盘监听
     setupKeyboardListeners() {
-        document.addEventListener('keydown', (e) => {
+        this.boundHandlers.keydown = e => {
             this.handleKeyDown(e);
-        });
-
-        document.addEventListener('keyup', (e) => {
+        };
+        this.boundHandlers.keyup = e => {
             this.handleKeyUp(e);
-        });
+        };
+
+        document.addEventListener('keydown', this.boundHandlers.keydown);
+        document.addEventListener('keyup', this.boundHandlers.keyup);
     }
 
     // 设置触摸监听
     setupTouchListeners() {
         const canvas = this.game.canvas;
 
-        canvas.addEventListener('touchstart', (e) => {
+        this.boundHandlers.touchstart = e => {
             this.handleTouchStart(e);
-        }, { passive: true });
-
-        canvas.addEventListener('touchmove', (e) => {
+        };
+        this.boundHandlers.touchmove = e => {
             e.preventDefault(); // 防止滚动
-        }, { passive: false });
-
-        canvas.addEventListener('touchend', (e) => {
+        };
+        this.boundHandlers.touchend = e => {
             this.handleTouchEnd(e);
-        }, { passive: true });
+        };
+
+        canvas.addEventListener('touchstart', this.boundHandlers.touchstart, { passive: true });
+        canvas.addEventListener('touchmove', this.boundHandlers.touchmove, { passive: false });
+        canvas.addEventListener('touchend', this.boundHandlers.touchend, { passive: true });
     }
 
     // 设置按钮监听
@@ -56,10 +70,12 @@ class InputHandler {
         // 难度选择按钮
         const difficultyBtns = Utils.dom.$$('.difficulty-btn');
         difficultyBtns.forEach(btn => {
-            Utils.dom.on(btn, 'click', () => {
+            const handler = () => {
                 const difficulty = btn.dataset.difficulty;
                 this.game.startGame(difficulty);
-            });
+            };
+            this.boundHandlers.buttonClick.push({ element: btn, event: 'click', handler });
+            Utils.dom.on(btn, 'click', handler);
         });
 
         // 游戏控制按钮
@@ -67,15 +83,19 @@ class InputHandler {
         const menuBtn = Utils.dom.$('#menuBtn');
 
         if (pauseBtn) {
-            Utils.dom.on(pauseBtn, 'click', () => {
+            const handler = () => {
                 this.game.togglePause();
-            });
+            };
+            this.boundHandlers.buttonClick.push({ element: pauseBtn, event: 'click', handler });
+            Utils.dom.on(pauseBtn, 'click', handler);
         }
 
         if (menuBtn) {
-            Utils.dom.on(menuBtn, 'click', () => {
+            const handler = () => {
                 this.game.returnToMenu();
-            });
+            };
+            this.boundHandlers.buttonClick.push({ element: menuBtn, event: 'click', handler });
+            Utils.dom.on(menuBtn, 'click', handler);
         }
 
         // 暂停界面按钮
@@ -84,21 +104,35 @@ class InputHandler {
         const menuFromPauseBtn = Utils.dom.$('#menuFromPauseBtn');
 
         if (resumeBtn) {
-            Utils.dom.on(resumeBtn, 'click', () => {
+            const handler = () => {
                 this.game.togglePause();
-            });
+            };
+            this.boundHandlers.buttonClick.push({ element: resumeBtn, event: 'click', handler });
+            Utils.dom.on(resumeBtn, 'click', handler);
         }
 
         if (restartFromPauseBtn) {
-            Utils.dom.on(restartFromPauseBtn, 'click', () => {
+            const handler = () => {
                 this.game.restartGame();
+            };
+            this.boundHandlers.buttonClick.push({
+                element: restartFromPauseBtn,
+                event: 'click',
+                handler
             });
+            Utils.dom.on(restartFromPauseBtn, 'click', handler);
         }
 
         if (menuFromPauseBtn) {
-            Utils.dom.on(menuFromPauseBtn, 'click', () => {
+            const handler = () => {
                 this.game.returnToMenu();
+            };
+            this.boundHandlers.buttonClick.push({
+                element: menuFromPauseBtn,
+                event: 'click',
+                handler
             });
+            Utils.dom.on(menuFromPauseBtn, 'click', handler);
         }
 
         // 游戏结束界面按钮
@@ -106,25 +140,35 @@ class InputHandler {
         const backToMenuBtn = Utils.dom.$('#backToMenuBtn');
 
         if (playAgainBtn) {
-            Utils.dom.on(playAgainBtn, 'click', () => {
+            const handler = () => {
                 this.game.restartGame();
-            });
+            };
+            this.boundHandlers.buttonClick.push({ element: playAgainBtn, event: 'click', handler });
+            Utils.dom.on(playAgainBtn, 'click', handler);
         }
 
         if (backToMenuBtn) {
-            Utils.dom.on(backToMenuBtn, 'click', () => {
+            const handler = () => {
                 this.game.returnToMenu();
+            };
+            this.boundHandlers.buttonClick.push({
+                element: backToMenuBtn,
+                event: 'click',
+                handler
             });
+            Utils.dom.on(backToMenuBtn, 'click', handler);
         }
 
         // 移动端控制按钮
         const mobileBtns = Utils.dom.$$('.mobile-control-btn');
         mobileBtns.forEach(btn => {
-            Utils.dom.on(btn, 'touchstart', (e) => {
+            const handler = e => {
                 e.preventDefault();
                 const direction = btn.dataset.direction;
                 this.handleMobileControl(direction);
-            }, { passive: false });
+            };
+            this.boundHandlers.buttonClick.push({ element: btn, event: 'touchstart', handler });
+            Utils.dom.on(btn, 'touchstart', handler, { passive: false });
         });
     }
 
@@ -162,8 +206,8 @@ class InputHandler {
     }
 
     // 处理键盘抬起
-    handleKeyUp(e) {
-        // 可以在这里添加键盘抬起的逻辑
+    handleKeyUp(_e) {
+        // 预留：可以在这里添加键盘抬起的逻辑
     }
 
     // 处理触摸开始
@@ -190,8 +234,7 @@ class InputHandler {
         const deltaY = this.touchEndY - this.touchStartY;
 
         // 检查滑动距离是否超过阈值
-        if (Math.abs(deltaX) < CONFIG.touchThreshold &&
-            Math.abs(deltaY) < CONFIG.touchThreshold) {
+        if (Math.abs(deltaX) < CONFIG.touchThreshold && Math.abs(deltaY) < CONFIG.touchThreshold) {
             return;
         }
 
@@ -225,8 +268,32 @@ class InputHandler {
 
     // 清理资源
     cleanup() {
-        // 移除所有事件监听器
-        // 注意：这需要在添加监听器时保存引用
+        // 移除键盘事件监听器
+        if (this.boundHandlers.keydown) {
+            document.removeEventListener('keydown', this.boundHandlers.keydown);
+        }
+        if (this.boundHandlers.keyup) {
+            document.removeEventListener('keyup', this.boundHandlers.keyup);
+        }
+
+        // 移除触摸事件监听器
+        const canvas = this.game.canvas;
+        if (this.boundHandlers.touchstart) {
+            canvas.removeEventListener('touchstart', this.boundHandlers.touchstart);
+        }
+        if (this.boundHandlers.touchmove) {
+            canvas.removeEventListener('touchmove', this.boundHandlers.touchmove);
+        }
+        if (this.boundHandlers.touchend) {
+            canvas.removeEventListener('touchend', this.boundHandlers.touchend);
+        }
+
+        // 移除按钮事件监听器
+        this.boundHandlers.buttonClick.forEach(({ element, event, handler }) => {
+            Utils.dom.off(element, event, handler);
+        });
+        this.boundHandlers.buttonClick = [];
+
         this.isInitialized = false;
         Utils.debug.log('输入处理器已清理');
     }
